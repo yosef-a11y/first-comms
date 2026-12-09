@@ -364,8 +364,8 @@ repair_body = (
 PAGES = [
  dict(slug='errc-systems', fig='fig-errc',
    fig_alt='Amplifier, battery backup cabinet and system records box installed on the concrete core wall of a high-rise lobby.',
-   title='ERRCS Installation &amp; Testing in NJ, NY &amp; PA | ERRC Systems | FirstComms',
-   desc='ERRCS installation, testing and yearly compliance across the Tri-State area. Emergency responder radio communication systems designed and installed by our own crew, tested to IFC 510 and NFPA 1225.',
+   title='ERRCS Installation &amp; Testing in NJ, NY &amp; PA | FirstComms',
+   desc='ERRCS installation, testing and yearly compliance across NJ, NY and PA. Designed and installed by our own crew, tested to IFC 510 and NFPA 1225.',
    h1='ERRCS installation &amp; testing: <span class="hl">pass the fire department&rsquo;s radio test</span>.',
    lede='We test, design and install ERRCS &mdash; emergency responder radio communication systems, also called ERRC, '
         'public safety DAS or BDA systems &mdash; for buildings across New Jersey, New York and Pennsylvania. If a fire official or inspector has flagged '
@@ -396,8 +396,8 @@ PAGES = [
    ]),
  dict(slug='bda-systems', fig='fig-bda',
    fig_alt='Fire alarm panel, amplifier enclosure and battery backup cabinet mounted together on an equipment room wall.',
-   title='BDA System Installation in NJ, NY &amp; PA | Public Safety BDA | FirstComms',
-   desc='Public safety BDA system design and installation across the Tri-State area by our own crew. Class A and Class B bi-directional amplifiers, UL 2524 listed, commissioned against a grid test.',
+   title='Public Safety BDA Installation in NJ, NY &amp; PA | FirstComms',
+   desc='Public safety BDA design and installation across NJ, NY and PA. Class A and Class B amplifiers, UL 2524 listed, commissioned against a grid test.',
    h1='BDA system installation: <span class="hl">public safety BDAs</span> that fix in-building radio coverage.',
    lede='We design and install public safety BDA systems &mdash; the bi-directional amplifiers that get a building through its '
         'radio coverage test &mdash; across New Jersey, New York and Pennsylvania, with our own crew. Below: what goes in one, Class A versus Class B, '
@@ -429,8 +429,8 @@ PAGES = [
    ]),
  dict(slug='rf-testing', fig='fig-rf',
    fig_alt='Two firefighters using handheld radios beside the installed amplifier and battery cabinets in an equipment corridor.',
-   title='ERRCS Testing &amp; Radio Coverage Testing in NJ, NY &amp; PA | FirstComms',
-   desc='ERRCS and radio coverage testing across the Tri-State area: fire department grid testing, signal strength and intelligibility, with a written pass/fail report for your fire official.',
+   title='Radio Coverage &amp; ERRCS Testing in NJ, NY &amp; PA | FirstComms',
+   desc='ERRCS and radio coverage testing across NJ, NY and PA. Grid testing, signal strength and intelligibility, with a written report for your fire official.',
    h1='ERRCS &amp; radio coverage testing: <span class="hl">a measured answer</span> on whether your building passes.',
    lede='We grid-test buildings across New Jersey, New York and Pennsylvania for emergency responder radio coverage. You get a written, defensible '
         'pass or fail for your fire official &mdash; and if the building already passes, that is the end of it.',
@@ -454,8 +454,8 @@ PAGES = [
    ]),
  dict(slug='errcs-inspection-repair', fig='fig-rf',
    fig_alt='Two firefighters using handheld radios beside the installed amplifier and battery cabinets in an equipment corridor.',
-   title='ERRCS &amp; BDA Annual Inspection and Repair in NJ, NY &amp; PA | FirstComms',
-   desc='Annual ERRCS inspection, BDA repair and retesting across the Tri-State area. Failed fire inspection or a fault on the panel? We test, repair and document it with our own crew.',
+   title='ERRCS &amp; BDA Inspection &amp; Repair in NJ, NY &amp; PA | FirstComms',
+   desc='Annual ERRCS inspection, BDA repair and retesting across NJ, NY and PA. Failed inspection or a fault on the panel? We test, repair and document it.',
    h1='ERRCS &amp; BDA inspection and repair: <span class="hl">back in compliance</span>, with the paperwork to prove it.',
    lede='Failed fire inspection, a fault on the annunciator panel, or a yearly ERRCS test coming due? We test the building, '
         'repair or re-tune the BDA system, and give you a written result for your fire official &mdash; across New Jersey, New York and Pennsylvania.',
