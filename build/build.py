@@ -220,7 +220,7 @@ errc_body = (
      ('Why buildings fail','Concrete, steel, low-emissivity glass and anything below grade absorb radio signal. '
       'Modern energy-efficient construction is particularly good at it, which is why new buildings fail as often as old ones.'),
      ('What gets installed','A donor antenna on the roof, an amplifier, and antennas distributed through the building. '
-      'The same ERRCS installation is also called a <a href="/bda-systems/">BDA system</a> or a <a href="/public-safety-das/">public safety DAS</a>.'),
+      'The same ERRCS installation is also called an ERCES, a <a href="/bda-systems/">BDA system</a> or a <a href="/public-safety-das/">public safety DAS</a>.'),
      ('Who decides','Your local fire official. Codes set the benchmark, but the authority that signs off on your '
       'building is the one whose interpretation counts.'),
    ]))
@@ -412,7 +412,7 @@ PAGES = [
    title='ERRCS Installation &amp; Testing in NJ, NY &amp; PA | FirstComms',
    desc='ERRCS installation, testing and yearly compliance across NJ, NY and PA. Designed and installed by our own crew, tested to IFC 510 and NFPA 1225.',
    h1='ERRCS installation &amp; testing: <span class="hl">pass the fire department&rsquo;s radio test</span>.',
-   lede='We test, design and install ERRCS &mdash; emergency responder radio communication systems, also called ERRC, '
+   lede='We test, design and install ERRCS &mdash; emergency responder radio communication systems, also called ERRC, ERCES, '
         'public safety DAS or BDA systems &mdash; for buildings across New Jersey, New York and Pennsylvania. If a fire official or inspector has flagged '
         'your building, we measure it first: some buildings already pass.',
    crumb='ERRCS installation', body=errc_body, service_name='ERRCS installation, testing and compliance',
@@ -433,6 +433,7 @@ PAGES = [
       'than testing late.'),
      ('Do you handle the permit?','Yes. We are turnkey: testing, design, installation, the permit drawings and documentation, '
       'and fire department sign-off are all part of the job, so you have one company to deal with from first test to certification.'),
+     ('Is ERCES the same thing as ERRCS?','Yes. ERCES stands for Emergency Responder Communication Enhancement System and ERRCS for Emergency Responder Radio Communication System. Different jurisdictions and manufacturers settled on different acronyms for the same installation, and you will see both in code documents and on quotes. If a fire official has written either on your plans, this is the work they mean.'),
      ('Does this apply to existing buildings, or only new construction?','Both. It comes up most often on new construction, '
       'because coverage is checked before the certificate of occupancy and that gives it a hard deadline. But the requirement '
       'is about the building, not its age. Existing buildings get caught by it during renovations, a change of use, or simply '

@@ -15,7 +15,7 @@ Coverage) fixes that: an antenna on the roof picks up the public safety signal,
 a bi-directional amplifier (BDA) boosts it, and antennas distributed through the
 building carry it to every floor, stairwell and basement.
 
-"ERRC system", "BDA", "public safety DAS" and "emergency radio coverage system"
+"ERRC system", "ERRCS", "ERCES", "BDA", "public safety DAS" and "emergency radio coverage system"
 all refer to the same thing in ordinary use.
 
 ## When a building needs one
