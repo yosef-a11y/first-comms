@@ -23,7 +23,9 @@ _g2 = SRC.index('</script>', SRC.index('</script>', _g) + 1) + len('</script>')
 GTAG    = SRC[_g:_g2]
 WC      = between('<script>var $wc_load', '</script>\n</head>') + '</script>'
 JSCLASS = '<script>document.documentElement.className += " js";</script>'
-ICON    = between('<link rel="icon"', '>\n') + '>'
+# All three icon links, not just the first: the favicon that Google reads is
+# the .png, and a single-match extractor silently shipped only the .svg.
+ICON    = between('<link rel="icon"', '\n\n').rstrip()
 CALLBAR = between('<div class="callbar">', '</div>') + '</div>'
 k = SRC.rindex('<script>')
 TAIL    = SRC[k:SRC.index('</script>', k)] + '</script>'
