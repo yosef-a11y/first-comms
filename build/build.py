@@ -179,6 +179,7 @@ SLUGS = [
  ('rf-testing','ERRCS &amp; radio coverage testing','How a building is measured, and what the report says'),
  ('errcs-inspection-repair','ERRCS inspection &amp; repair','Annual testing, failed inspections and systems that have stopped working'),
  ('public-safety-das','Public safety DAS','The antenna network that carries the signal through the building'),
+ ('errcs-requirements','ERRCS requirements','The benchmarks a building is actually measured against'),
 ]
 
 def sec(id_, eyebrow, h2, lede, inner, cls='section'):
@@ -406,6 +407,70 @@ das_body = (
    ]), cls='section bg-dark')
 )
 
+# ---------------------------------------------------------------- requirements
+req_body = (
+ sec('benchmark','The measurement','What &ldquo;adequate coverage&rdquo; actually means',
+   'Codes do not say a radio should &ldquo;work well&rdquo;. They set numbers, and a building either meets them '
+   'or does not. Three things are measured, and a building has to satisfy all three &mdash; strong signal with '
+   'unintelligible audio still fails.',
+   cards([
+     ('Signal strength','Measured in dBm. Most jurisdictions set a floor around &minus;95 dBm, and it has to be '
+      'met in both directions: what reaches the handheld from the tower, and what gets back out. Passing one way '
+      'and failing the other is common in buildings with thick cores.'),
+     ('Intelligibility','Whether the audio can actually be understood, scored rather than guessed at. NFPA 1225 '
+      'uses a Delivered Audio Quality scale, with 3.0 the usual benchmark &mdash; roughly, understood with '
+      'occasional repetition. A noisy but strong signal fails here.'),
+     ('Both directions','Inbound and outbound are tested separately because they fail separately. A responder who '
+      'can hear dispatch but cannot be heard is in a worse position than one with no signal at all, because '
+      'nobody outside knows it.'),
+   ]))
+ + sec('coverage','How much of the building','Ninety-five per cent, and ninety-nine where it matters',
+   'Coverage is scored as a share of measured areas, not as an average. That distinction is the whole point: an '
+   'average lets a strong lobby hide a dead stairwell, and a percentage of areas does not.',
+   cards([
+     ('General areas','Typically 95% of the building has to pass &mdash; offices, corridors, tenant space, the '
+      'bulk of the floor plate.'),
+     ('Critical areas','Usually 99%, with no allowance for the odd failure. The list commonly covers the fire '
+      'command centre, exit stairs and passageways, elevator lobbies, fire pump and generator rooms, areas of '
+      'refuge and anything below grade.'),
+     ('The grid','The floor plan is divided into roughly equal areas and each is measured on its own. Twenty '
+      'grids per floor is a common approach. The result is a count of areas passed, which is why one bad '
+      'stairwell shows up instead of averaging away.'),
+   ]), cls='section bg-card')
+ + sec('system','The equipment itself','What the installed system has to satisfy',
+   'Separate from whether the building has coverage, the system that provides it has its own requirements. These '
+   'are the ones that fail an otherwise working installation at inspection.',
+   cards([
+     ('UL 2524 listing','The product standard for in-building emergency radio equipment. Hardware that is not '
+      'listed to it is generally not accepted, however well it performs on the day of the test.'),
+     ('Supervision','Under NFPA 72 the system has to report its own faults &mdash; antenna failure, amplifier '
+      'failure, loss of mains, low battery &mdash; to an annunciator, usually in the fire command centre. A system '
+      'that fails silently is treated as no system.'),
+     ('Standby power','Commonly twelve hours of battery, because the power often goes before the responders '
+      'arrive. The batteries are consumables and are part of what the annual inspection checks.'),
+     ('Enclosure and survivability','Equipment in a rated enclosure, and distribution that keeps working during a '
+      'fire for a set period &mdash; rated cable, protected pathways, or both, depending where it runs.'),
+     ('Licensee consent','Federal rules generally require permission from the licence holder of the frequencies '
+      'before anyone rebroadcasts them. It surprises most owners. Ask early who is responsible for obtaining it '
+      'on your project, because it is not always the installer.'),
+     ('No interference','The system must not degrade the network it supports. This is why oscillation protection '
+      'and donor antenna isolation get scrutinised, and why a channelised amplifier is often preferred.'),
+   ]))
+ + sec('ongoing','After it passes','Compliance is a date, not a certificate',
+   'Passing once is the start. The obligation sits with the building owner from then on, not with whoever did the '
+   'installation.',
+   steps([
+     ('Acceptance testing','The finished system is measured against the same grid used to test the empty '
+      'building. That comparison is the evidence it works, and it is what produces the certification.'),
+     ('Annual testing','Required every year in most jurisdictions. It is the owner&rsquo;s responsibility, and it '
+      'is the step most often missed after a handover.'),
+     ('Batteries and faults','Standby batteries are replaced on a cycle rather than when they fail, and any fault '
+      'the annunciator has reported since the last visit gets resolved and documented.'),
+     ('Records','Your fire official can ask for the current test record. Keeping it where it can be produced is '
+      'part of compliance, not an afterthought.'),
+   ]), cls='section bg-dark')
+)
+
 PAGES = [
  dict(slug='errc-systems', fig='fig-errc',
    fig_alt='Amplifier, battery backup cabinet and system records box installed on the concrete core wall of a high-rise lobby.',
@@ -550,6 +615,39 @@ PAGES = [
       'working while a building is on fire, so codes commonly require the distribution to survive for a set period '
       '&mdash; through rated cable, protected pathways, or both, depending on where it runs. Your local fire '
       'official sets the standard that applies to your building.'),
+   ]),
+ dict(slug='errcs-requirements', fig='fig-req',
+   fig_alt='A system records document box beside the amplifier and battery backup cabinet on an equipment room wall.',
+   title='ERRCS Requirements &amp; BDA Testing Rules | FirstComms',
+   desc='What the codes actually require: signal strength, intelligibility, 95% and 99% coverage, UL 2524, supervision, standby power and annual testing.',
+   h1='ERRCS requirements: <span class="hl">what the codes actually ask for</span>.',
+   lede='The numbers a building is measured against, in one place &mdash; signal strength, intelligibility, how '
+        'much of the building has to pass, and what the installed system itself has to satisfy. General guidance '
+        'rather than a code interpretation: your local fire official sets what applies to your building.',
+   crumb='ERRCS requirements', service_name='ERRCS and BDA compliance testing',
+   body=req_body,
+   faqs=[
+     ('What are the ERRCS requirements, in short?','That emergency responders can use their handheld radios '
+      'throughout the building. In practice that becomes four numbers: signal strength at or above roughly '
+      '&minus;95 dBm in both directions, audio intelligible enough to score about 3.0 on the Delivered Audio '
+      'Quality scale, 95% of general areas passing, and 99% of critical areas. The equipment then has its own '
+      'requirements on top of that.'),
+     ('What signal strength does a building need to pass?','Around &minus;95 dBm is the common floor, measured '
+      'inbound from the tower and outbound back to it. Both matter and they fail independently. The exact figure '
+      'and the method come from the standard your jurisdiction has adopted, so confirm it with your fire official '
+      'before anyone quotes against a number.'),
+     ('What counts as a critical area?','Typically the fire command centre, exit stairs and passageways, elevator '
+      'lobbies, fire pump and generator rooms, areas of refuge and anything below grade &mdash; the places '
+      'responders work when things have gone wrong. They are usually held to 99% rather than 95%, and they are '
+      'also where buildings most often fail.'),
+     ('How often does the system have to be tested?','Annually in most jurisdictions once a system is installed, '
+      'and the obligation is the building owner&rsquo;s rather than the installer&rsquo;s. The test confirms the '
+      'system still delivers the coverage it was certified for, batteries are replaced on a cycle, and the record '
+      'is kept where the fire official can ask for it.'),
+     ('Do I need permission to rebroadcast the radio signal?','Generally yes. Federal rules require consent from '
+      'the holder of the licence for those frequencies before a signal booster rebroadcasts them, and most '
+      'building owners have never heard of this until it comes up. Ask early who is handling it on your project '
+      '&mdash; it is not automatically the installer, and it is not something to discover at inspection.'),
    ]),
 ]
 
