@@ -84,4 +84,9 @@ Serving New Jersey, New York, Pennsylvania, Delaware and Connecticut.
 - https://first-comms.com/errcs-requirements/ — the benchmarks themselves: signal strength,
   intelligibility, 95% general and 99% critical area coverage, UL 2524, supervision, standby
   power, licensee consent and annual testing
+- https://first-comms.com/errcs-testing-jersey-city/ , /errcs-testing-newark/ ,
+  /errcs-testing-hoboken/ , /errcs-testing-toms-river/ — area pages. Each covers why the local
+  building stock fails a radio test, and the fact that New Jersey adopts the IFC with state
+  amendments while municipalities may add their own ordinances, so the local fire official
+  decides what applies.
 - https://first-comms.com/privacy.html — privacy policy

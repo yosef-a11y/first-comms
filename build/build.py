@@ -5,7 +5,7 @@ import shell
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIZ = 'https://first-comms.com/#business'
 
-def page(slug, title, desc, h1, lede, crumb, body, faqs, service_name, fig, fig_alt):
+def page(slug, title, desc, h1, lede, crumb, body, faqs, service_name, fig, fig_alt, show_related=True):
     url = f'https://first-comms.com/{slug}/'
     faq_ld = [{"@type":"Question","name":q,
                "acceptedAnswer":{"@type":"Answer","text":a}} for q, a in faqs]
@@ -39,6 +39,21 @@ def page(slug, title, desc, h1, lede, crumb, body, faqs, service_name, fig, fig_
     form_html = shell.FORM.replace(
         'value="https://first-comms.com/thank-you.html"',
         f'value="https://first-comms.com/{slug}/thank-you.html"')
+
+    # The related block is the same six links on every page. On the area pages that
+    # made the only identical text they shared (measured at 100% of 56 words), so
+    # they rely on the footer for those links instead.
+    related_html = f'''<section class="section bg-card">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Also on this site</span>
+        <h2>Related</h2>
+      </div>
+      <ul class="related">
+{related}
+      </ul>
+    </div>
+  </section>''' if show_related else ''
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -149,18 +164,7 @@ def page(slug, title, desc, h1, lede, crumb, body, faqs, service_name, fig, fig_
       </div>
     </div>
   </section>
-
-  <section class="section bg-card">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Also on this site</span>
-        <h2>Related</h2>
-      </div>
-      <ul class="related">
-{related}
-      </ul>
-    </div>
-  </section>
+{related_html}
 
 </main>
 
@@ -172,6 +176,24 @@ def page(slug, title, desc, h1, lede, crumb, body, faqs, service_name, fig, fig_
 </body>
 </html>
 '''
+
+# ---------------------------------------------------------------- local pages
+def local_body(stock_lede, stock_cards, code_lede, first_checks):
+    """Area pages. The building-stock section and the first-checks list are written
+    per town and carry the weight. The code paragraph is deliberately short and
+    links to the requirements page instead of restating it: the law is the same
+    statewide, so repeating it on every area page would only manufacture four
+    near-identical pages. No claims about work done in any particular town."""
+    return (
+      sec('stock','Why buildings here fail','What the local building stock does to a radio signal',
+          stock_lede, cards(stock_cards))
+      + sec('code','Who decides','The code is statewide. The interpretation is not.',
+            code_lede, '', cls='section bg-card')
+      + sec('checks','Where we look first','What a survey here usually turns up',
+            'Every building is measured rather than assumed, but the stock around here fails in '
+            'recognisable places. These are the areas a survey tends to find first.',
+            steps(first_checks), cls='section bg-dark')
+    )
 
 SLUGS = [
  ('errc-systems','ERRCS installation','What the code asks for, and how a building proves it'),
@@ -471,6 +493,77 @@ req_body = (
    ]), cls='section bg-dark')
 )
 
+JC_BODY = local_body(
+  'Jersey City has the newest high-rise stock in the state, and that is precisely the problem. Post-tension '
+  'concrete, structural glass and parking decks stacked below grade are very good at keeping radio signal out, '
+  'and a building finished last year is as likely to fail as one finished in 1970.',
+  [('Residential towers','Concrete cores and floor slabs attenuate badly, and the stair cores that responders '
+    'climb are the worst-served part of the building. Coverage usually holds in the amenity floors and dies in '
+    'the stairs.'),
+   ('Podium parking','Two or three levels of structure below grade, surrounded by earth and concrete. Nowhere on '
+    'a Jersey City site fails more reliably than the lowest parking level.'),
+   ('Waterfront siting','A tower on the Hudson can sit in the shadow of its own neighbours relative to the donor '
+    'site. Which way the roof antenna points matters more here than almost anywhere in the state.')],
+  'Hudson County density, a fire department that works high-rise buildings constantly, and some of the '
+  'newest towers in the state. New Jersey sets the coverage requirement by adopting the International Fire Code '
+  'with state amendments, but Jersey City administers it &mdash; so call the fire prevention bureau and ask what '
+  'they expect on your project before anyone quotes you equipment. Here is <a href="/errcs-requirements/">what the codes actually require</a>.',
+  [('The stair cores','Climbed by responders, furthest from any exterior wall, and held to the higher coverage percentage. On a Jersey City tower this is the first place readings collapse.'),
+   ('The lowest parking level','Two or three decks down, surrounded by earth and structure. Nothing on a podium site fails more reliably.'),
+   ('The donor path','Which way the roof antenna points, and what is between it and the tower. On the waterfront a neighbouring building can undo an otherwise sound design.')])
+
+NEWARK_BODY = local_body(
+  'Newark is the most mixed building stock in New Jersey, which means there is no single reason buildings here '
+  'fail their radio test. A downtown tower, a port warehouse and a century-old masonry block each fail '
+  'differently, and each needs a different system.',
+  [('Downtown and institutional','Office towers, hospitals and university buildings with deep floor plates and '
+    'concrete cores. Basements, plant rooms and lift shafts are where the readings collapse.'),
+   ('Port and airport warehousing','Enormous steel-clad footprints where the metal envelope is the problem. The '
+    'signal is often fine at the dock doors and gone in the middle of the floor.'),
+   ('Older masonry stock','Thick brick and later retrofits layered on top. Survey results here are less '
+    'predictable than in new construction, so measuring matters more, not less.')],
+  'Newark fire prevention covers an unusual spread of building types, and what is asked of a port '
+  'warehouse is not what is asked of a downtown tower. The requirement itself comes from the International Fire '
+  'Code as adopted with New Jersey amendments; how it is applied is a local conversation worth having early. '
+  'Here is <a href="/errcs-requirements/">what the codes actually require</a>.',
+  [('The middle of the floor','In a steel-clad warehouse the signal is usually fine at the dock doors and gone forty metres in. Perimeter readings tell you very little here.'),
+   ('Basements and plant rooms','Downtown and institutional buildings fail below grade long before they fail upstairs, and those are areas held to the stricter percentage.'),
+   ('Whatever was added later','Older masonry stock has usually been altered more than once. Survey results are less predictable, which is an argument for measuring rather than estimating.')])
+
+HOBOKEN_BODY = local_body(
+  'A square mile of dense building stock, most of it older than the code, with new waterfront towers in between. '
+  'Hoboken concentrates nearly every radio coverage problem into a very small area.',
+  [('Below grade, everywhere','Hoboken builds down because it cannot build out, and it sits in a flood zone, so '
+    'below-grade levels are heavily built. Those are the levels that fail.'),
+   ('Brownstone and mid-rise','Masonry party walls and narrow light wells. Signal gets into the front of a '
+    'building and not the back.'),
+   ('New waterfront towers','Concrete and glass construction with the same stair-core weakness as any modern '
+    'high-rise, plus a donor path that has to work across the river.')],
+  'Hoboken is among the New Jersey municipalities that have adopted in-building coverage language of '
+  'their own rather than relying on the state code alone. We do not interpret ordinances &mdash; confirm the '
+  'current version and whether your building is in scope with Hoboken fire prevention, because they are amended '
+  'and the answer changes what you need. Here is <a href="/errcs-requirements/">what the codes actually require</a>.',
+  [('Everything below grade','The town builds down rather than out and sits in a flood zone, so there is a lot of it and it is heavily used. It fails first and it fails hardest.'),
+   ('The back of the building','Masonry party walls and narrow light wells mean signal reaches the street side and not the rear. Common across the older stock.'),
+   ('Across the river','A waterfront tower has a donor path that has to work over open water and around neighbours. Worth checking before the design is fixed.')])
+
+TR_BODY = local_body(
+  'Ocean County is where we are based, and the building stock is nothing like North Jersey. Lower density, more '
+  'single-storey footprint, and a lot of recent institutional and warehouse construction that fails for '
+  'straightforward reasons.',
+  [('Schools and healthcare','Long single-storey or low-rise buildings with concrete block construction and '
+    'interior corridors far from any exterior wall. Coverage holds at the perimeter and fades toward the middle.'),
+   ('Assisted living and senior housing','A lot of it in this county, often with sprawling floor plates, and the '
+    'areas that must stay covered are exactly where residents cannot evacuate quickly.'),
+   ('Parkway warehousing','Large steel buildings along the corridor, same metal-envelope problem as the northern '
+    'distribution stock but usually further from a donor site, which makes the roof antenna work harder.')],
+  'Ocean County alone has dozens of municipalities and each has its own fire official, so being local '
+  'here means knowing which one you are dealing with. The coverage requirement comes from the International Fire '
+  'Code as adopted with New Jersey amendments, and the municipality administers it. Here is <a href="/errcs-requirements/">what the codes actually require</a>.',
+  [('Interior corridors','Long low-rise buildings hold coverage near the exterior walls and lose it toward the middle, which is exactly where schools and care facilities put the corridors that matter.'),
+   ('Rooms residents cannot leave quickly','In assisted living the areas that must stay covered and the areas hardest to cover are often the same rooms.'),
+   ('Distance to the donor site','Parkway warehousing is frequently further from a tower than northern stock, which puts more work on the roof antenna and makes its aim less forgiving.')])
+
 PAGES = [
  dict(slug='errc-systems', fig='fig-errc',
    fig_alt='Amplifier, battery backup cabinet and system records box installed on the concrete core wall of a high-rise lobby.',
@@ -649,12 +742,64 @@ PAGES = [
       'building owners have never heard of this until it comes up. Ask early who is handling it on your project '
       '&mdash; it is not automatically the installer, and it is not something to discover at inspection.'),
    ]),
+ dict(slug='errcs-testing-jersey-city', related=False, fig='fig-das',
+   fig_alt='Installed amplifier, battery backup cabinet and panels on an equipment room wall.',
+   title='ERRCS &amp; BDA Testing in Jersey City, NJ | FirstComms',
+   desc='Emergency responder radio coverage testing and BDA installation for Jersey City high-rise, residential and below-grade buildings. Serving Hudson County from Toms River.',
+   h1='ERRCS testing and BDA installation in <span class="hl">Jersey City</span>.',
+   lede='Radio coverage testing and emergency responder systems for Jersey City buildings &mdash; towers, podium parking and the stair cores that fail first. New Jersey adopts the International Fire Code with state amendments through the Department of Community Affairs rather than verbatim, and individual municipalities can adopt their own ordinances on top. Your fire official decides what applies to your building.',
+   crumb='Jersey City', service_name='ERRCS and BDA testing and installation',
+   body=JC_BODY,
+   faqs=[
+     ('Does my Jersey City building need an ERRCS?','Only a test answers that. Newer high-rise construction fails more often than owners expect, because concrete cores and below-grade parking block signal regardless of how new the building is. Confirm with Jersey City fire prevention whether a test is required on your project, then measure before anyone quotes equipment.'),
+     ('Do you cover Hudson County?','Yes. We work across New Jersey, New York and Pennsylvania from Toms River, and Hudson County is routine for us.'),
+     ('What usually fails in a tower here?','Exit stairs and the lowest parking level, in that order. Both are critical areas held to a higher coverage percentage than the rest of the building, so a building can be fine everywhere a tenant goes and still fail.'),
+   ]),
+ dict(slug='errcs-testing-newark', related=False, fig='fig-bda',
+   fig_alt='Installed amplifier, battery backup cabinet and panels on an equipment room wall.',
+   title='ERRCS &amp; BDA Testing in Newark, NJ | FirstComms',
+   desc='Emergency responder radio coverage testing and BDA installation in Newark — downtown towers, port and airport warehousing, hospitals and older masonry stock.',
+   h1='ERRCS testing and BDA installation in <span class="hl">Newark</span>.',
+   lede='Radio coverage testing and emergency responder systems for Newark buildings, from downtown towers to port and airport warehousing. New Jersey adopts the International Fire Code with state amendments through the Department of Community Affairs rather than verbatim, and individual municipalities can adopt their own ordinances on top. Your fire official decides what applies to your building.',
+   crumb='Newark', service_name='ERRCS and BDA testing and installation',
+   body=NEWARK_BODY,
+   faqs=[
+     ('Does a warehouse need an ERRCS?','Often, and the reason surprises people: it is the steel envelope rather than the size. Coverage can be fine at the dock doors and gone in the middle of the floor. Newark has a lot of this stock near the port and airport, and it fails as readily as a high-rise.'),
+     ('Our building is from the 1920s. Does the requirement apply?','Ask Newark fire prevention. Many ordinances are written around new construction and significant renovation rather than requiring a blanket retrofit, but a change of use or a major alteration can bring an older building into scope.'),
+     ('How long does a test take in a large building?','Usually a day for most buildings; a large or complex one takes longer. The written report normally follows within a few days.'),
+   ]),
+ dict(slug='errcs-testing-hoboken', related=False, fig='fig-errc',
+   fig_alt='Installed amplifier, battery backup cabinet and panels on an equipment room wall.',
+   title='ERRCS &amp; BDA Testing in Hoboken, NJ | FirstComms',
+   desc='Emergency responder radio coverage testing and BDA installation in Hoboken. Below-grade levels, brownstone stock and waterfront towers, with the local ordinance to check.',
+   h1='ERRCS testing and BDA installation in <span class="hl">Hoboken</span>.',
+   lede='Radio coverage testing and emergency responder systems for Hoboken buildings &mdash; a square mile with nearly every coverage problem in it. New Jersey adopts the International Fire Code with state amendments through the Department of Community Affairs rather than verbatim, and individual municipalities can adopt their own ordinances on top. Your fire official decides what applies to your building.',
+   crumb='Hoboken', service_name='ERRCS and BDA testing and installation',
+   body=HOBOKEN_BODY,
+   faqs=[
+     ('Does Hoboken have its own radio coverage ordinance?','Hoboken is among the New Jersey municipalities that have adopted their own in-building coverage language rather than relying on the state code alone. We do not interpret ordinances &mdash; confirm the current version and whether your building is in scope with Hoboken fire prevention directly, because they get amended.'),
+     ('Why do Hoboken basements fail so consistently?','Because there are so many of them and they are so deep. The town builds down rather than out and sits in a flood zone, so below-grade levels are heavily built and heavily used. Earth and concrete between a radio and the outside world is the whole problem.'),
+     ('Can you work in an occupied building?','Yes, and most Hoboken work is. The constraint is access and hours rather than the equipment, so it is worth raising at the survey.'),
+   ]),
+ dict(slug='errcs-testing-toms-river', related=False, fig='fig-req',
+   fig_alt='Installed amplifier, battery backup cabinet and panels on an equipment room wall.',
+   title='ERRCS &amp; BDA Testing in Toms River, NJ | FirstComms',
+   desc='Emergency responder radio coverage testing and BDA installation in Toms River and across Ocean County. Schools, healthcare, assisted living and Parkway warehousing.',
+   h1='ERRCS testing and BDA installation in <span class="hl">Toms River</span> and Ocean County.',
+   lede='Radio coverage testing and emergency responder systems across Ocean County, from the office we actually work out of at 1390 Lakewood Rd. New Jersey adopts the International Fire Code with state amendments through the Department of Community Affairs rather than verbatim, and individual municipalities can adopt their own ordinances on top. Your fire official decides what applies to your building.',
+   crumb='Toms River', service_name='ERRCS and BDA testing and installation',
+   body=TR_BODY,
+   faqs=[
+     ('Are you actually local to Toms River?','Yes &mdash; 1390 Lakewood Rd, Toms River. It matters most when something fails and a retest has to happen before an inspection date rather than next month.'),
+     ('Do you cover the rest of Ocean County?','Yes, and the surrounding counties. Ocean County alone has dozens of municipalities, each with its own fire official, which is why we confirm the local requirement before specifying anything.'),
+     ('Why do schools and senior housing fail?','Long low-rise floor plates with concrete block construction. Coverage holds near the exterior walls and fades toward the interior corridors, which is exactly where the areas that have to stay covered tend to be.'),
+   ]),
 ]
 
 for p in PAGES:
     html = page(p['slug'], p['title'], p['desc'], p['h1'], p['lede'],
                 p['crumb'], p['body'], p['faqs'], p['service_name'],
-                p['fig'], p['fig_alt'])
+                p['fig'], p['fig_alt'], p.get('related', True))
     d = os.path.join(OUT, p['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(html)
 
