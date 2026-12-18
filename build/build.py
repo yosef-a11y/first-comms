@@ -220,7 +220,7 @@ errc_body = (
      ('Why buildings fail','Concrete, steel, low-emissivity glass and anything below grade absorb radio signal. '
       'Modern energy-efficient construction is particularly good at it, which is why new buildings fail as often as old ones.'),
      ('What gets installed','A donor antenna on the roof, an amplifier, and antennas distributed through the building. '
-      'The same ERRCS installation is also called a BDA system or a public safety DAS.'),
+      'The same ERRCS installation is also called a <a href="/bda-systems/">BDA system</a> or a <a href="/public-safety-das/">public safety DAS</a>.'),
      ('Who decides','Your local fire official. Codes set the benchmark, but the authority that signs off on your '
       'building is the one whose interpretation counts.'),
    ]))
@@ -240,7 +240,7 @@ errc_body = (
  + sec('prove','How compliance is proven','Four steps from flagged to signed off',
    'Nothing here is guesswork. Each step produces a document the fire official can look at.',
    steps([
-     ('Test the building as it stands','A grid test measures signal in every part of the building. '
+     ('Test the building as it stands','A <a href="/rf-testing/">grid test</a> measures signal in every part of the building. '
       'The result is a written report, and some buildings pass without any equipment at all.'),
      ('Design to what the test found','If it fails, the test data says where and by how much. The design follows from that '
       '— not from a template, and not from a guess about the building.'),
@@ -262,7 +262,7 @@ bda_body = (
       'Aiming it is survey work, not guesswork — the wrong heading undoes everything downstream.'),
      ('The amplifier','The BDA itself, in a NEMA-rated enclosure. It boosts the signal in both directions: tower to handheld, '
       'and handheld back out to the tower.'),
-     ('Distributed antennas','Coax and antennas carrying the signal to every floor, stairwell, elevator lobby and basement. '
+     ('Distributed antennas','Coax and antennas &mdash; the <a href="/public-safety-das/">public safety DAS</a> &mdash; carrying the signal to every floor, stairwell, elevator lobby and basement. '
       'This is most of the labour on a job.'),
      ('Battery backup','Generally 12 hours of standby, in a monitored enclosure, so the system survives the power loss '
       'that often accompanies the emergency.'),
@@ -324,7 +324,7 @@ rf_body = (
      ('Pass or fail, stated plainly','Against the benchmark your jurisdiction applies. If the building passes, '
       'that is the end of it — there is nothing to install and nothing to buy.'),
      ('If it fails, what it would take','The same data that shows the failure shows the fix: how much gain, '
-      'and roughly where the antennas need to go. That becomes the design.'),
+      'and roughly where the antennas need to go. That becomes the <a href="/bda-systems/">system design</a>.'),
      ('Timing advice','Test before the inspection is booked, not the week of it. A failed test discovered late is the '
       'expensive version of this problem.'),
    ]), cls='section bg-dark')
@@ -355,7 +355,7 @@ repair_body = (
    ]), cls='section bg-card')
  + sec('how','How it works','From flagged to back in compliance',
    'Each step produces something the fire official can look at.', steps([
-     ('Tell us what happened','A failed inspection, a fault on the panel, or a yearly test that is coming due.'),
+     ('Tell us what happened','A failed inspection, a fault on the panel, or a <a href="/rf-testing/">yearly test</a> that is coming due.'),
      ('Test the building','A grid test shows what the system is actually delivering, area by area.'),
      ('Fix what the test found','Replace or re-tune whatever has stopped doing its job.'),
      ('Retest and keep the records','A documented result now, and the yearly test after that.'),
@@ -364,7 +364,7 @@ repair_body = (
 
 # ---------------------------------------------------------------- public safety DAS
 das_body = (
- sec('what','The short version','A DAS is the antennas. The BDA is the amplifier.',
+ sec('what','The short version','A DAS is the antennas. The <a href="/bda-systems/">BDA</a> is the amplifier.',
    'Distributed Antenna System is a description, not a brand: a network of antennas and cable spread '
    'through a building so a radio signal reaches every part of it. People say &ldquo;emergency DAS system&rdquo; '
    'and &ldquo;public safety DAS&rdquo; to mean the whole installation, but strictly the DAS is the distribution '
@@ -420,7 +420,7 @@ PAGES = [
      ('What does ERRCS stand for?','Emergency Responder Radio Communication System. You will also see ERRC, for Emergency '
       'Responder Radio Coverage. Both describe the requirement — that firefighters and police can use their handheld radios '
       'anywhere inside a building — and the system installed to meet it.'),
-     ('Is an ERRCS the same as a BDA or a public safety DAS?','For practical purposes, yes. ERRCS and ERRC name the requirement '
+     ('Is an ERRCS the same as a <a href="/bda-systems/">BDA</a> or a <a href="/public-safety-das/">public safety DAS</a>?','For practical purposes, yes. ERRCS and ERRC name the requirement '
       'and the system; the BDA (bi-directional amplifier) is the main piece of equipment in it; public safety DAS is another name '
       'for the same installation. A quote for one and a spec for another are usually the same job.'),
      ('Who decides whether my building needs one?','Your local fire official has the final say. Codes such as IFC 510 and '

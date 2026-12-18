@@ -76,7 +76,11 @@
         "postalCode": "08755",
         "addressCountry": "US"
       },
-      "areaServed": ["New Jersey", "New York", "Pennsylvania", "Delaware", "Connecticut"],
+      "areaServed": [
+        { "@type": "State", "name": "New Jersey" },
+        { "@type": "State", "name": "New York" },
+        { "@type": "State", "name": "Pennsylvania" }
+      ],
       "knowsAbout": ["Emergency Responder Radio Communication Systems", "Bi-Directional Amplifiers", "Public Safety DAS", "IFC Section 510", "NFPA 1225", "NFPA 72", "UL 2524"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -422,7 +426,7 @@
         <div class="card reveal">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#i-tools"/></svg></div>
           <h3>3. How it gets solved</h3>
-          <p>A rooftop antenna picks up the signal, an amplifier boosts it, and antennas carry it through
+          <p>A rooftop antenna picks up the signal, an <a href="/bda-systems/">amplifier</a> boosts it, and <a href="/public-safety-das/">antennas</a> carry it through
             the building. You&rsquo;ll see it called a BDA or an ERRC system.</p>
         </div>
       </div>
