@@ -78,4 +78,7 @@ Serving New Jersey, New York, Pennsylvania, Delaware and Connecticut.
   intelligibility, critical areas, what the written report contains
 - https://first-comms.com/errcs-inspection-repair/ — systems already installed: annual ERRCS
   testing, failed inspections, fault alarms, repair and retesting
+- https://first-comms.com/public-safety-das/ — the distribution side: what a public safety
+  distributed antenna system is, how it differs from a cellular DAS, antenna placement and
+  cable survivability
 - https://first-comms.com/privacy.html — privacy policy

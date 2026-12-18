@@ -178,6 +178,7 @@ SLUGS = [
  ('bda-systems','BDA system installation','The equipment itself — what goes in and what it costs to run'),
  ('rf-testing','ERRCS &amp; radio coverage testing','How a building is measured, and what the report says'),
  ('errcs-inspection-repair','ERRCS inspection &amp; repair','Annual testing, failed inspections and systems that have stopped working'),
+ ('public-safety-das','Public safety DAS','The antenna network that carries the signal through the building'),
 ]
 
 def sec(id_, eyebrow, h2, lede, inner, cls='section'):
@@ -361,6 +362,50 @@ repair_body = (
    ]), cls='section bg-dark')
 )
 
+# ---------------------------------------------------------------- public safety DAS
+das_body = (
+ sec('what','The short version','A DAS is the antennas. The BDA is the amplifier.',
+   'Distributed Antenna System is a description, not a brand: a network of antennas and cable spread '
+   'through a building so a radio signal reaches every part of it. People say &ldquo;emergency DAS system&rdquo; '
+   'and &ldquo;public safety DAS&rdquo; to mean the whole installation, but strictly the DAS is the distribution '
+   'half &mdash; and it is the half that decides whether your building passes.',
+   cards([
+     ('The donor antenna','On the roof, pointed at the public safety tower. It collects the signal the '
+      'building is blocking. Everything downstream depends on getting this one right.'),
+     ('The amplifier','The BDA, in its enclosure. It makes the signal strong enough to be worth '
+      'distributing. On its own it covers the room it is mounted in and nothing else.'),
+     ('The DAS','Coaxial cable, splitters, couplers and the antennas themselves, running through risers '
+      'and ceilings to every floor, stairwell, lobby and basement. This is most of the material and most '
+      'of the labour on any job.'),
+   ]))
+ + sec('cellular','One word, two different systems','A public safety DAS is not the DAS that fixes cell service',
+   'Both are called a DAS, which causes a lot of confusion on job sites and in specifications. They are '
+   'different systems on different frequencies answering to different rules, and one does not do the other&rsquo;s job.',
+   cards([
+     ('Public safety DAS','Carries the fire and police radio bands. Required by fire code where coverage '
+      'fails, inspected by the fire official, and tied to a certificate of occupancy. This is what we install.'),
+     ('Cellular DAS','Carries the carrier bands so phones work indoors. An amenity, not a code requirement, '
+      'and no fire official signs off on it. A building can have one and still fail its radio test.'),
+     ('Why it matters to you','If a contractor quotes &ldquo;a DAS&rdquo; without saying which, ask. Buying the '
+      'wrong one is an expensive way to still be non-compliant on inspection day.'),
+   ]), cls='section bg-card')
+ + sec('design','Laying it out','Where the antennas go, and why it is never a formula',
+   'Antenna count comes from measurement, not from floor area. Two buildings of the same size can need '
+   'very different systems depending on what they are built from and how the signal already behaves inside them.',
+   steps([
+     ('Measure first','The grid test shows where coverage already works and where it dies. Those readings '
+      'are the design brief &mdash; everything else is guesswork dressed up as a quote.'),
+     ('Follow the construction','Concrete cores, below-grade levels, lift shafts and stairwells are where '
+      'signal disappears, and they are also where responders need it most. They drive antenna placement far '
+      'more than square footage does.'),
+     ('Budget the cable','Every run, splitter and coupler loses signal. A long horizontal run on a big floor '
+      'plate can lose more than the amplifier gained, which is why cable routing is designed rather than improvised.'),
+     ('Build it to survive','Codes commonly require the distribution to keep working during a fire for a set '
+      'period, which means fire-rated cable or equivalent protection in the areas that matter. Your fire '
+      'official sets the standard that applies.'),
+   ]), cls='section bg-dark')
+)
+
 PAGES = [
  dict(slug='errc-systems', fig='fig-errc',
    fig_alt='Amplifier, battery backup cabinet and system records box installed on the concrete core wall of a high-rise lobby.',
@@ -472,6 +517,38 @@ PAGES = [
      ('What if the county changed its radio system?','A move to different channels can mean a channelised system needs '
       're-tuning; a wider change can mean more than that. A system that has quietly stopped matching the network it amplifies '
       'shows up at the yearly test rather than during an emergency.'),
+   ]),
+ dict(slug='public-safety-das', fig='fig-das',
+   fig_alt='Two firefighters with handheld radios beside an installed amplifier and distribution cabling in a building service room.',
+   title='Public Safety &amp; Emergency DAS Systems in NJ | FirstComms',
+   desc='What a public safety DAS is, how it differs from cellular DAS, and where the antennas go. Emergency DAS design and installation across NJ, NY and PA.',
+   h1='Public safety distributed antenna systems: <span class="hl">getting the signal to every floor</span>.',
+   lede='A public safety DAS &mdash; also called an emergency DAS system &mdash; is the antenna network that '
+        'carries fire and police radio through a building. We design and install them across New Jersey, New '
+        'York and Pennsylvania, starting from a measurement rather than a floor plan.',
+   crumb='Public safety DAS', service_name='Public safety distributed antenna system design and installation',
+   body=das_body,
+   faqs=[
+     ('Is a public safety DAS the same thing as an ERRCS or a BDA?','They describe different parts of one '
+      'installation. ERRCS is the requirement, the BDA is the amplifier that meets it, and the DAS is the antenna '
+      'network that spreads the amplified signal through the building. In everyday use people say all three to mean '
+      'the finished system, so a quote for any of them is usually a quote for the same job.'),
+     ('Is this the same as the DAS that improves cell phone signal?','No, and it is the most common mix-up in this '
+      'trade. A cellular DAS carries the carrier bands so phones work indoors; a public safety DAS carries the fire '
+      'and police radio bands and exists because fire code requires it. Different frequencies, different equipment, '
+      'different approval. A building can have excellent cell service and still fail its radio coverage test.'),
+     ('How many antennas will my building need?','It comes out of the test, not the square footage. What the '
+      'building is made of matters more than how big it is &mdash; concrete, below-grade levels and lift shafts eat '
+      'signal, while a steel-and-glass floor plate of the same size may need far less. Anyone quoting an antenna '
+      'count before measuring is guessing.'),
+     ('Can a DAS be added to a building that is already finished and occupied?','Yes, and a good share of this work '
+      'is exactly that. The constraint is cable routing rather than the equipment: which risers and ceilings we can '
+      'get into, at what hours, and how much notice tenants need. It is worth raising at the survey, because it '
+      'changes the sequence of the work more than it changes the price.'),
+     ('Does the cabling have to be fire-rated?','Usually some of it does. The point of the system is that it keeps '
+      'working while a building is on fire, so codes commonly require the distribution to survive for a set period '
+      '&mdash; through rated cable, protected pathways, or both, depending on where it runs. Your local fire '
+      'official sets the standard that applies to your building.'),
    ]),
 ]
 
